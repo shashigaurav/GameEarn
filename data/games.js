@@ -15,7 +15,7 @@ const CATEGORIES = [
   { slug: "adventure", name: "Adventure", blurb: "Story-driven exploration and quest-based games." },
 ];
 
-const REWARD_TYPES = ["Gift Cards", "Points", "Rewards", "Tournament Rewards", "Cashback", "In-game Rewards", "None"];
+const REWARD_TYPES = ["Bonus Upto ₹1000", "Bonus Upto ₹500", "Bonus Upto ₹100", "Bonus Upto ₹150", "Bonus Upto ₹190", "Bonus Upto ₹250", "Bonus Upto ₹199"];
 
 const PLATFORMS = ["Android", "iOS", "Android, iOS", "Windows", "Android, iOS, Windows"];
 
