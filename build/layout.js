@@ -39,6 +39,7 @@ function layout({ title, description, path, ogImage, active = "", content, jsonL
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="google-site-verification" content="BqdZqrTq7sWtI26cc7ezoV9mnYt4zE31pSBqvT71PP4" />
 <title>${safeTitle}</title>
 <meta name="description" content="${safeDescription}" />
 <link rel="canonical" href="${canonical}" />
