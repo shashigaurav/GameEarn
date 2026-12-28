@@ -4,7 +4,10 @@
 const { CATEGORIES } = require("../data/games");
 
 const SITE_NAME = "GameEarn";
-const SITE_URL = "https://www.gameearn.example"; // placeholder production domain
+const SITE_URL = "https://www.theearnify.com";
+
+/** Full URLs (e.g. Supabase uploads) stay as they are; root-relative paths get the domain. */
+const absUrl = (u) => (/^https?:\/\//i.test(u) ? u : `${SITE_URL}${u}`);
 
 function esc(str = "") {
   return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -279,6 +282,7 @@ function loadMoreButton(id = "loadMoreBtn") {
 module.exports = {
   SITE_NAME,
   SITE_URL,
+  absUrl,
   esc,
   ratingStars,
   rewardBadge,

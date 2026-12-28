@@ -220,25 +220,17 @@
     });
   }
 
-  /* ---------------- floating telegram popup (site-wide, every page load) ---------------- */
-  var telegramPopup = document.getElementById("telegramPopup");
-  if (telegramPopup) {
-    var tgHideTimer;
-    var tgShowTimer = setTimeout(function () {
-      telegramPopup.classList.add("visible");
-      tgHideTimer = setTimeout(function () {
-        telegramPopup.classList.remove("visible");
-      }, 12000);
-    }, 2500);
-
-    var tgCloseBtn = document.getElementById("telegramPopupClose");
-    if (tgCloseBtn) {
-      tgCloseBtn.addEventListener("click", function () {
-        clearTimeout(tgShowTimer);
-        clearTimeout(tgHideTimer);
-        telegramPopup.classList.remove("visible");
-      });
-    }
+  /* ---------------- join popup: every page, comes back after closing ---------------- */
+  var joinPopup = document.getElementById("joinPopup");
+  if (joinPopup) {
+    var FIRST_DELAY = 2500;   // ms after page load
+    var REPEAT_DELAY = 30000; // ms after the visitor closes it
+    var showJoin = function () { joinPopup.classList.add("visible"); };
+    setTimeout(showJoin, FIRST_DELAY);
+    document.getElementById("joinPopupClose").addEventListener("click", function () {
+      joinPopup.classList.remove("visible");
+      setTimeout(showJoin, REPEAT_DELAY);
+    });
   }
 
 })();

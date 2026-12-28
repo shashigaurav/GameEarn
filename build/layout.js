@@ -1,5 +1,5 @@
 // build/layout.js
-const { header, footer, bottomNav, SITE_NAME, SITE_URL, esc } = require("./components");
+const { header, footer, bottomNav, SITE_NAME, SITE_URL, absUrl, esc } = require("./components");
 
 function particles(n = 18) {
   let out = "";
@@ -25,10 +25,11 @@ function particles(n = 18) {
  */
 function layout({ title, description, path, ogImage, active = "", content, jsonLd = [], noindex = false }) {
   const canonical = `${SITE_URL}${path}`;
-  const image = ogImage ? `${SITE_URL}${ogImage}` : `${SITE_URL}/assets/og-default.svg`;
+  const image = ogImage ? absUrl(ogImage) : `${SITE_URL}/assets/og-default.svg`;
   const safeTitle = esc(title);
   const safeDescription = esc(description);
   const telegramUrl = process.env.VITE_TELEGRAM_URL || null;
+  const whatsappUrl = process.env.VITE_WHATSAPP_URL || null;
   const ldBlocks = jsonLd
     .map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`)
     .join("\n");
@@ -78,10 +79,16 @@ ${
     ? `<a href="${esc(telegramUrl)}" class="telegram-float-btn" id="telegramFloatBtn" target="_blank" rel="noopener noreferrer" aria-label="Join GameEarn on Telegram">
   <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.5L2.7 10.9c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.9 5.8c.2.6.4.8.9.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.2c.4-1.3-.4-1.8-1.4-1.4zM8.6 13.6l9.5-6c.5-.3.9-.1.6.3l-8 7.6-.3 3.3-1.5-4.3z"/></svg>
 </a>
-<div class="telegram-popup" id="telegramPopup" role="status">
-  <button class="telegram-popup-close" id="telegramPopupClose" type="button" aria-label="Dismiss">&times;</button>
-  <p>Join GameEarn on Telegram for updates on new and trending games!</p>
-  <a href="${esc(telegramUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Join Telegram</a>
+`
+    : ""
+}
+${
+  telegramUrl || whatsappUrl
+    ? `<div class="telegram-popup" id="joinPopup" role="status">
+  <button class="telegram-popup-close" id="joinPopupClose" type="button" aria-label="Dismiss">&times;</button>
+  <p>Join us for updates on new and trending games!</p>
+  ${telegramUrl ? `<a href="${esc(telegramUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm join-btn join-tg"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.5L2.7 10.9c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.9 5.8c.2.6.4.8.9.8.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.2c.4-1.3-.4-1.8-1.4-1.4zM8.6 13.6l9.5-6c.5-.3.9-.1.6.3l-8 7.6-.3 3.3-1.5-4.3z"/></svg> Join Telegram</a>` : ""}
+  ${whatsappUrl ? `<a href="${esc(whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm join-btn join-wa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-4.6A9 9 0 1 1 8 19.5z"/><path fill="currentColor" stroke="none" d="M8.5 7.5l1.7-.2 1 2.5-.9 1c.8 1.5 1.9 2.6 3.4 3.3l1-1.1 2.4 1.1-.3 1.6c-.6 1-2 1.3-3.6.7-2.7-1-4.8-3.2-5.4-5.3-.3-1.6.1-2.9.7-3.6z"/></svg> Join WhatsApp</a>` : ""}
 </div>`
     : ""
 }

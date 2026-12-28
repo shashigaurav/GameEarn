@@ -1121,3 +1121,8 @@ select.filter-select {
 @media (max-width: 720px) {
   .telegram-popup { bottom: calc(var(--bottom-nav-h) + 80px + env(safe-area-inset-bottom, 0px)); }
 }
+
+.join-btn { display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff; }
+.join-btn + .join-btn { margin-top: 8px; }
+.join-tg { background: #1c84b8; }
+.join-wa { background: #128C4B; }

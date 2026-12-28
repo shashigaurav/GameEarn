@@ -2,7 +2,7 @@ const { layout } = require("../build/layout");
 const { detailPage } = require("../build/pages/detail");
 const { notFoundPage } = require("../build/pages/static");
 const { getGameBySlug, getPublishedGames } = require("../lib/gameQueries");
-const { categoryLabel, SITE_URL } = require("../build/components");
+const { categoryLabel, SITE_URL, absUrl } = require("../build/components");
 const { errorPage } = require("../lib/errorPage");
 
 module.exports = async function handler(req, res) {
@@ -64,8 +64,7 @@ module.exports = async function handler(req, res) {
           applicationCategory: "Game",
           operatingSystem: game.platform,
           author: { "@type": "Organization", name: game.developer },
-          image: `${SITE_URL}${game.image}`,
-          aggregateRating: { "@type": "AggregateRating", ratingValue: game.rating, bestRating: "5", ratingCount: 1 },
+          image: game.image ? absUrl(game.image) : undefined,
         },
         {
           "@context": "https://schema.org",
